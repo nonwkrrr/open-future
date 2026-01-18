@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Open Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { coral: '#FF6B7E', trust: '#2A5C82', amber: '#FFD166', mint: '#A4D4C1', warm: '#F8F5F0', dark: '#1A1A2E' }, fontFamily: { poppins: ['Poppins'], inter: ['Inter'] } } }
+        }
+    </script>
+</head>
+
+<body class="bg-dark font-inter min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full mx-4">
+        <div class="text-center mb-8">
+            <a href="index.html" class="text-3xl font-poppins font-bold text-white">Open<span
+                    class="text-coral">Future</span></a>
+            <p class="text-gray-400 mt-2">Admin Portal</p>
+        </div>
+        <div class="bg-gray-800 rounded-2xl p-8 shadow-2xl">
+            <div class="flex items-center justify-center w-16 h-16 bg-coral/20 rounded-2xl mx-auto mb-6">
+                <svg class="w-8 h-8 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                    </path>
+                </svg>
+            </div>
+            <form id="adminLoginForm" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                    <input type="email" id="email" required
+                        class="w-full px-4 py-3 rounded-xl bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition"
+                        placeholder="admin@openfuture.org">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                    <input type="password" id="password" required
+                        class="w-full px-4 py-3 rounded-xl bg-gray-700 border border-gray-600 text-white placeholder-gray-400 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition"
+                        placeholder="••••••••">
+                </div>
+                <p id="error" class="text-coral text-sm hidden">Invalid credentials</p>
+                <button type="submit" class="btn-primary w-full text-center py-4">Access Dashboard</button>
+            </form>
+            <p class="mt-6 text-center text-gray-500 text-sm">Default: admin@openfuture.org / admin123</p>
+        </div>
+        <p class="text-center text-gray-600 text-sm mt-6"><a href="index.html" class="hover:text-coral">← Back to
+                Website</a></p>
+    </div>
+    <script src="js/db.js"></script>
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const admin = DB.admins.verify(email, password);
+            if (admin) {
+                localStorage.setItem('admin', JSON.stringify(admin));
+                window.location.href = 'admin.html';
+            } else {
+                document.getElementById('error').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>

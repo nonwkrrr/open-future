@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson | Open Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { coral: '#FF6B7E', trust: '#2A5C82', amber: '#FFD166', mint: '#A4D4C1', warm: '#F8F5F0', dark: '#1A1A2E' }, fontFamily: { poppins: ['Poppins'], inter: ['Inter'] } } }
+        }
+    </script>
+</head>
+
+<body class="bg-warm font-inter">
+    <!-- Nav -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-poppins font-bold text-trust">Open<span
+                    class="text-coral">Future</span></a>
+            <div class="flex items-center gap-4">
+                <a href="#" id="backLink" class="btn-secondary text-sm py-2 px-4">← Back to Course</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16">
+        <div class="max-w-4xl mx-auto px-6">
+            <!-- Progress Bar -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm text-gray-500">Lesson <span id="lessonNum">1</span> of <span
+                            id="totalLessons">12</span></span>
+                    <span class="text-sm text-coral font-medium">+5 points on completion</span>
+                </div>
+                <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div class="progress-bar h-full transition-all duration-500" id="progressBar" style="width: 0%">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Content Card -->
+            <div class="card p-8 mb-6" id="lessonContent">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-trust/10 rounded-xl flex items-center justify-center">
+                        <span class="text-2xl" id="lessonIcon">📚</span>
+                    </div>
+                    <div>
+                        <h1 class="font-poppins text-2xl font-bold" id="lessonTitle">Lesson Title</h1>
+                        <p class="text-sm text-gray-500" id="courseName">Course Name</p>
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="bg-warm rounded-xl p-6 mb-6">
+                    <p class="text-lg leading-relaxed" id="lessonText">
+                        Lesson content will appear here...
+                    </p>
+                </div>
+
+                <!-- Interactive Visual -->
+                <div class="bg-gradient-to-br from-trust/10 to-mint/10 rounded-xl p-8 mb-6 text-center" id="visualArea">
+                    <div class="text-6xl mb-4" id="visualEmoji">🎯</div>
+                    <p class="text-gray-600" id="visualText">Interactive learning content</p>
+                </div>
+
+                <!-- Continue Button (before quiz) -->
+                <div id="continueSection" class="text-center">
+                    <button id="startQuizBtn" class="btn-primary py-3 px-8">Ready for Quiz! 🧠</button>
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div class="card p-8 hidden" id="quizSection">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-amber/20 rounded-xl flex items-center justify-center">
+                        <span class="text-2xl">🧠</span>
+                    </div>
+                    <div>
+                        <h2 class="font-poppins text-xl font-bold">Quick Quiz!</h2>
+                        <p class="text-sm text-gray-500">Answer correctly to earn your points</p>
+                    </div>
+                </div>
+
+                <div class="bg-warm rounded-xl p-6 mb-6">
+                    <p class="text-lg font-medium mb-4" id="quizQuestion">What is the answer?</p>
+                    <div class="grid grid-cols-2 gap-3" id="quizOptions">
+                        <!-- Options populated by JS -->
+                    </div>
+                </div>
+
+                <div id="quizFeedback" class="hidden mb-6">
+                    <div id="correctFeedback" class="hidden bg-mint/20 text-mint p-4 rounded-xl text-center">
+                        <span class="text-2xl">🎉</span>
+                        <p class="font-semibold mt-2">Correct! Great job!</p>
+                    </div>
+                    <div id="incorrectFeedback" class="hidden bg-coral/20 text-coral p-4 rounded-xl text-center">
+                        <span class="text-2xl">😅</span>
+                        <p class="font-semibold mt-2">Not quite! Try again!</p>
+                    </div>
+                </div>
+
+                <div id="nextSection" class="hidden text-center">
+                    <button id="nextLessonBtn" class="btn-primary py-3 px-8">Complete & Continue →</button>
+                </div>
+            </div>
+
+            <!-- Completion Section -->
+            <div class="card p-8 hidden" id="completionSection">
+                <div class="text-center">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h2 class="font-poppins text-2xl font-bold mb-2">Lesson Complete!</h2>
+                    <p class="text-gray-600 mb-6">You earned <span class="text-coral font-bold">+5 points</span></p>
+
+                    <div class="bg-warm rounded-xl p-6 mb-6 inline-block">
+                        <div class="flex items-center gap-6">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-trust" id="totalPoints">0</p>
+                                <p class="text-xs text-gray-500">Total Points</p>
+                            </div>
+                            <div class="w-px h-12 bg-gray-200"></div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-coral" id="totalKits">0</p>
+                                <p class="text-xs text-gray-500">Kits Provided</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="kitEarned" class="hidden bg-coral/10 rounded-xl p-4 mb-6">
+                        <p class="text-coral font-semibold">🎒 You just provided a school kit to a child in need!</p>
+                    </div>
+
+                    <div class="flex gap-4 justify-center">
+                        <a href="#" id="returnCourseBtn" class="btn-secondary py-3 px-6">Back to Course</a>
+                        <button id="continueNextBtn" class="btn-primary py-3 px-6">Next Lesson →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/db.js"></script>
+    <script>
+        // Get URL params
+        const params = new URLSearchParams(window.location.search);
+        const courseName = params.get('course') || 'Fun with Numbers';
+        const lessonId = parseInt(params.get('lesson')) || 1;
+
+        // Auth check
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!user || !user.loggedIn) {
+            window.location.href = 'login.html';
+        }
+
+        // Get lesson data
+        const lessons = DB.lessons.getByCourse(courseName);
+        const currentLesson = lessons.find(l => l.id === lessonId) || lessons[0];
+        const totalLessonsCount = lessons.length;
+
+        // Course info
+        const courses = {
+            'Fun with Numbers': { icon: '🔢', grad: 'from-trust to-mint' },
+            'Science Explorers': { icon: '🔬', grad: 'from-amber to-coral' },
+            'Creative Arts': { icon: '🎨', grad: 'from-coral to-amber' },
+            'Geometry Adventures': { icon: '📐', grad: 'from-amber to-trust' },
+            'Planet Earth': { icon: '🌍', grad: 'from-mint to-trust' },
+            'Music Basics': { icon: '🎵', grad: 'from-trust to-coral' },
+            'Creative Writing': { icon: '📝', grad: 'from-mint to-amber' },
+            'Reading Champions': { icon: '📖', grad: 'from-coral to-trust' },
+            'Logic Puzzles': { icon: '🧩', grad: 'from-amber to-mint' }
+        };
+        const courseInfo = courses[courseName] || { icon: '📚', grad: 'from-trust to-mint' };
+
+        // Update page
+        document.title = `${currentLesson.title} | Open Future`;
+        document.getElementById('lessonNum').textContent = lessonId;
+        document.getElementById('totalLessons').textContent = totalLessonsCount;
+        document.getElementById('progressBar').style.width = ((lessonId - 1) / totalLessonsCount * 100) + '%';
+        document.getElementById('lessonTitle').textContent = currentLesson.title;
+        document.getElementById('courseName').textContent = courseName;
+        document.getElementById('lessonIcon').textContent = courseInfo.icon;
+        document.getElementById('lessonText').textContent = currentLesson.content;
+        document.getElementById('visualEmoji').textContent = courseInfo.icon;
+        document.getElementById('backLink').href = `course.html?name=${encodeURIComponent(courseName)}`;
+        document.getElementById('returnCourseBtn').href = `course.html?name=${encodeURIComponent(courseName)}`;
+
+        // Quiz setup
+        const quiz = currentLesson.quiz;
+        document.getElementById('quizQuestion').textContent = quiz.question;
+        const optionsContainer = document.getElementById('quizOptions');
+        optionsContainer.innerHTML = quiz.options.map((opt, idx) => `
+      <button class="quiz-option p-4 rounded-xl border-2 border-gray-200 text-left hover:border-trust transition" data-idx="${idx}">
+        ${opt}
+      </button>
+    `).join('');
+
+        let answered = false;
+
+        // Show quiz
+        document.getElementById('startQuizBtn').addEventListener('click', () => {
+            document.getElementById('lessonContent').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+        });
+
+        // Handle answer
+        optionsContainer.addEventListener('click', (e) => {
+            if (answered) return;
+            const btn = e.target.closest('.quiz-option');
+            if (!btn) return;
+
+            const idx = parseInt(btn.dataset.idx);
+            const isCorrect = idx === quiz.correct;
+
+            document.getElementById('quizFeedback').classList.remove('hidden');
+
+            if (isCorrect) {
+                answered = true;
+                btn.classList.add('border-mint', 'bg-mint/20');
+                document.getElementById('correctFeedback').classList.remove('hidden');
+                document.getElementById('incorrectFeedback').classList.add('hidden');
+                document.getElementById('nextSection').classList.remove('hidden');
+            } else {
+                btn.classList.add('border-coral', 'bg-coral/20');
+                document.getElementById('correctFeedback').classList.add('hidden');
+                document.getElementById('incorrectFeedback').classList.remove('hidden');
+                setTimeout(() => {
+                    btn.classList.remove('border-coral', 'bg-coral/20');
+                    document.getElementById('quizFeedback').classList.add('hidden');
+                }, 1500);
+            }
+        });
+
+        // Complete lesson
+        document.getElementById('nextLessonBtn').addEventListener('click', () => {
+            // Update user progress
+            if (!user.courseProgress) user.courseProgress = {};
+            if (!user.courseProgress[courseName] || user.courseProgress[courseName] < lessonId) {
+                user.courseProgress[courseName] = lessonId;
+            }
+
+            // Add points
+            const previousPoints = user.points || 0;
+            user.points = previousPoints + 5;
+
+            // Check for kit
+            let earnedKit = false;
+            if (user.points >= 100) {
+                user.kits = (user.kits || 0) + Math.floor(user.points / 100);
+                user.points = user.points % 100;
+                earnedKit = true;
+            }
+
+            localStorage.setItem('user', JSON.stringify(user));
+
+            // Show completion
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('completionSection').classList.remove('hidden');
+            document.getElementById('totalPoints').textContent = user.points;
+            document.getElementById('totalKits').textContent = user.kits || 0;
+
+            if (earnedKit) {
+                document.getElementById('kitEarned').classList.remove('hidden');
+            }
+
+            // Next lesson button
+            if (lessonId < totalLessonsCount) {
+                document.getElementById('continueNextBtn').onclick = () => {
+                    window.location.href = `lesson.html?course=${encodeURIComponent(courseName)}&lesson=${lessonId + 1}`;
+                };
+            } else {
+                document.getElementById('continueNextBtn').textContent = 'Course Complete! 🎉';
+                document.getElementById('continueNextBtn').onclick = () => {
+                    window.location.href = `course.html?name=${encodeURIComponent(courseName)}`;
+                };
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+/* Open Future - Custom CSS */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+
+:root {
+  --impact-coral: #FF6B7E;
+  --trust-blue: #2A5C82;
+  --reward-amber: #FFD166;
+  --growth-mint: #A4D4C1;
+  --bg-warm: #F8F5F0;
+  --text-dark: #1A1A2E;
+  --text-muted: #6B7280;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-warm);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+
+.btn-primary {
+  background: var(--impact-coral);
+  color: white;
+  padding: 0.875rem 2rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 126, 0.35);
+}
+
+.btn-secondary {
+  border: 2px solid var(--trust-blue);
+  color: var(--trust-blue);
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+  background: transparent;
+}
+.btn-secondary:hover {
+  background: var(--trust-blue);
+  color: white;
+}
+
+.card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.impact-badge {
+  background: var(--reward-amber);
+  color: var(--text-dark);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--growth-mint) 0%, var(--reward-amber) 50%, var(--impact-coral) 100%);
+  border-radius: 9999px;
+  height: 8px;
+}
+
+.loop-step {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+.loop-step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.counter { transition: all 0.3s ease; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.pulse-animation { animation: pulse 2s infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-animation { animation: float 3s ease-in-out infinite; }
+
+.toggle-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.toggle-btn.active {
+  background: var(--trust-blue);
+  color: white;
+}
+.toggle-btn:not(.active) {
+  background: white;
+  color: var(--text-muted);
+}

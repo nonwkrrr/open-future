@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Open Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { coral: '#FF6B7E', trust: '#2A5C82', amber: '#FFD166', mint: '#A4D4C1', warm: '#F8F5F0', dark: '#1A1A2E' }, fontFamily: { poppins: ['Poppins'], inter: ['Inter'] } } }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-900 font-inter text-white">
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-full w-64 bg-gray-800 p-6 z-50">
+        <a href="index.html" class="text-2xl font-poppins font-bold text-white block mb-8">Open<span
+                class="text-coral">Future</span></a>
+        <nav class="space-y-2">
+            <a href="#" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-xl bg-coral/20 text-coral"
+                data-section="dashboard">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                    </path>
+                </svg>
+                Dashboard
+            </a>
+            <a href="#"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-gray-700 hover:text-white transition"
+                data-section="users">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                    </path>
+                </svg>
+                Users
+            </a>
+            <a href="#"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-gray-700 hover:text-white transition"
+                data-section="courses">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                    </path>
+                </svg>
+                Courses
+            </a>
+            <a href="#"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-gray-700 hover:text-white transition"
+                data-section="donations">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                    </path>
+                </svg>
+                Donations
+            </a>
+            <a href="#"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-gray-700 hover:text-white transition"
+                data-section="settings">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Settings
+            </a>
+        </nav>
+        <div class="absolute bottom-6 left-6 right-6">
+            <button id="logoutBtn" class="flex items-center gap-2 text-gray-400 hover:text-coral transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                    </path>
+                </svg>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-64 p-8">
+        <!-- Header -->
+        <header class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-2xl font-poppins font-bold" id="pageTitle">Dashboard</h1>
+                <p class="text-gray-400 text-sm">Welcome back, <span id="adminName">Admin</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-gray-400" id="currentDate"></span>
+                <a href="index.html" target="_blank" class="btn-secondary py-2 px-4 text-sm">View Site</a>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="section-dashboard" class="section">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-4 gap-6 mb-8">
+                <div class="bg-gray-800 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">👥</span>
+                        <span class="text-xs text-mint bg-mint/20 px-2 py-1 rounded-full">+12.5%</span>
+                    </div>
+                    <p class="text-3xl font-bold" id="statUsers">0</p>
+                    <p class="text-gray-400 text-sm">Total Users</p>
+                </div>
+                <div class="bg-gray-800 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">🎒</span>
+                        <span class="text-xs text-mint bg-mint/20 px-2 py-1 rounded-full">+8.3%</span>
+                    </div>
+                    <p class="text-3xl font-bold" id="statKits">0</p>
+                    <p class="text-gray-400 text-sm">Kits Delivered</p>
+                </div>
+                <div class="bg-gray-800 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">💰</span>
+                        <span class="text-xs text-mint bg-mint/20 px-2 py-1 rounded-full">+15.2%</span>
+                    </div>
+                    <p class="text-3xl font-bold">$<span id="statDonations">0</span></p>
+                    <p class="text-gray-400 text-sm">Total Donations</p>
+                </div>
+                <div class="bg-gray-800 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">📚</span>
+                        <span class="text-xs text-amber bg-amber/20 px-2 py-1 rounded-full">Active</span>
+                    </div>
+                    <p class="text-3xl font-bold" id="statCourses">0</p>
+                    <p class="text-gray-400 text-sm">Active Courses</p>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-2 gap-6 mb-8">
+                <div class="bg-gray-800 rounded-2xl p-6">
+                    <h3 class="font-semibold mb-4">Monthly Overview</h3>
+                    <div class="flex items-end gap-2 h-40">
+                        <div class="flex-1 bg-coral/30 rounded-t" style="height:40%">
+                            <div class="bg-coral h-full rounded-t opacity-70"></div>
+                        </div>
+                        <div class="flex-1 bg-coral/30 rounded-t" style="height:55%">
+                            <div class="bg-coral h-full rounded-t opacity-70"></div>
+                        </div>
+                        <div class="flex-1 bg-coral/30 rounded-t" style="height:45%">
+                            <div class="bg-coral h-full rounded-t opacity-70"></div>
+                        </div>
+                        <div class="flex-1 bg-coral/30 rounded-t" style="height:70%">
+                            <div class="bg-coral h-full rounded-t opacity-70"></div>
+                        </div>
+                        <div class="flex-1 bg-coral/30 rounded-t" style="height:60%">
+                            <div class="bg-coral h-full rounded-t opacity-70"></div>
+                        </div>
+                        <div class="flex-1 bg-coral/30 rounded-t" style="height:85%">
+                            <div class="bg-coral h-full rounded-t opacity-70"></div>
+                        </div>
+                        <div class="flex-1 bg-coral rounded-t" style="height:100%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500 mt-2">
+                        <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span>
+                    </div>
+                </div>
+                <div class="bg-gray-800 rounded-2xl p-6">
+                    <h3 class="font-semibold mb-4">Recent Activity</h3>
+                    <div class="space-y-3" id="recentActivity">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="section-users" class="section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold">User Management</h2>
+                <div class="flex gap-3">
+                    <input type="text" id="userSearch" placeholder="Search users..."
+                        class="px-4 py-2 rounded-xl bg-gray-800 border border-gray-700 text-sm focus:border-coral outline-none">
+                </div>
+            </div>
+            <div class="bg-gray-800 rounded-2xl overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">User</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Email</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Role</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Points</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Kits</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="section-courses" class="section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold">Course Management</h2>
+                <button id="addCourseBtn" class="btn-primary py-2 px-4 text-sm">+ Add Course</button>
+            </div>
+            <div class="grid grid-cols-3 gap-6" id="coursesGrid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Donations Section -->
+        <section id="section-donations" class="section hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold">Donation History</h2>
+                <div class="flex gap-3">
+                    <select class="px-4 py-2 rounded-xl bg-gray-800 border border-gray-700 text-sm">
+                        <option>All Time</option>
+                        <option>This Month</option>
+                        <option>This Week</option>
+                    </select>
+                    <button class="btn-secondary py-2 px-4 text-sm">Export CSV</button>
+                </div>
+            </div>
+            <div class="bg-gray-800 rounded-2xl overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Donor</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Amount</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Type</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Kits</th>
+                            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donationsTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="section-settings" class="section hidden">
+            <h2 class="text-xl font-semibold mb-6">Settings</h2>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-gray-800 rounded-2xl p-6">
+                    <h3 class="font-medium mb-4">Platform Stats</h3>
+                    <form id="statsForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Total Kits Counter</label>
+                            <input type="number" id="settingKits"
+                                class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Total Users Counter</label>
+                            <input type="number" id="settingUsers"
+                                class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Partner Schools</label>
+                            <input type="number" id="settingSchools"
+                                class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                        </div>
+                        <button type="submit" class="btn-primary py-2 px-4 text-sm">Save Changes</button>
+                    </form>
+                </div>
+                <div class="bg-gray-800 rounded-2xl p-6">
+                    <h3 class="font-medium mb-4">Add Admin User</h3>
+                    <form id="addAdminForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Name</label>
+                            <input type="text" id="newAdminName" required
+                                class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Email</label>
+                            <input type="email" id="newAdminEmail" required
+                                class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Password</label>
+                            <input type="password" id="newAdminPassword" required
+                                class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                        </div>
+                        <button type="submit" class="btn-primary py-2 px-4 text-sm">Create Admin</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Course Modal -->
+    <div id="courseModal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-800 rounded-2xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-xl font-semibold mb-6">Add New Course</h3>
+            <form id="courseForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Course Name</label>
+                    <input type="text" id="courseName" required
+                        class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Category</label>
+                        <select id="courseCategory"
+                            class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600">
+                            <option value="math">Math</option>
+                            <option value="science">Science</option>
+                            <option value="arts">Arts</option>
+                            <option value="language">Language</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Icon (emoji)</label>
+                        <input type="text" id="courseIcon" placeholder="📚"
+                            class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Lessons</label>
+                        <input type="number" id="courseLessons" required
+                            class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Duration</label>
+                        <input type="text" id="courseDuration" placeholder="2 hours"
+                            class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-2">Impact (what completing provides)</label>
+                    <input type="text" id="courseImpact" placeholder="1 notebook"
+                        class="w-full px-4 py-2 rounded-xl bg-gray-700 border border-gray-600 focus:border-coral outline-none">
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button type="button" id="cancelCourse"
+                        class="flex-1 py-2 rounded-xl border border-gray-600 hover:bg-gray-700">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary py-2">Create Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script>
+        // Auth check
+        const admin = JSON.parse(localStorage.getItem('admin'));
+        if (!admin) { window.location.href = 'admin-login.html'; }
+        document.getElementById('adminName').textContent = admin.name;
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                navLinks.forEach(l => l.classList.remove('active', 'bg-coral/20', 'text-coral'));
+                link.classList.add('active', 'bg-coral/20', 'text-coral');
+                const section = link.dataset.section;
+                sections.forEach(s => s.classList.add('hidden'));
+                document.getElementById('section-' + section).classList.remove('hidden');
+                document.getElementById('pageTitle').textContent = section.charAt(0).toUpperCase() + section.slice(1);
+                loadSection(section);
+            });
+        });
+
+        // Load section data
+        function loadSection(section) {
+            switch (section) {
+                case 'dashboard': loadDashboard(); break;
+                case 'users': loadUsers(); break;
+                case 'courses': loadCourses(); break;
+                case 'donations': loadDonations(); break;
+                case 'settings': loadSettings(); break;
+            }
+        }
+
+        // Dashboard
+        function loadDashboard() {
+            const stats = DB.stats.get();
+            const users = DB.users.getAll();
+            document.getElementById('statUsers').textContent = stats.totalUsers.toLocaleString();
+            document.getElementById('statKits').textContent = stats.totalKits.toLocaleString();
+            document.getElementById('statDonations').textContent = stats.totalDonations.toLocaleString();
+            document.getElementById('statCourses').textContent = DB.courses.count();
+
+            const donations = DB.donations.getAll().slice(0, 5);
+            const activity = document.getElementById('recentActivity');
+            activity.innerHTML = donations.map(d => `
+        <div class="flex items-center gap-3 p-3 bg-gray-700/50 rounded-xl">
+          <div class="w-10 h-10 rounded-full bg-coral/20 flex items-center justify-center text-coral">💝</div>
+          <div class="flex-1">
+            <p class="text-sm">${d.name} donated $${d.amount}</p>
+            <p class="text-xs text-gray-500">${new Date(d.date).toLocaleDateString()}</p>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        // Users
+        function loadUsers() {
+            const users = DB.users.getAll();
+            const table = document.getElementById('usersTable');
+            if (users.length === 0) {
+                table.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-gray-500">No users yet. Users will appear here when they register.</td></tr>';
+                return;
+            }
+            table.innerHTML = users.map(u => `
+        <tr class="border-t border-gray-700">
+          <td class="px-6 py-4"><div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-coral to-amber flex items-center justify-center text-white text-sm">${(u.name || 'U')[0]}</div>
+            <span>${u.name || 'Unknown'}</span>
+          </div></td>
+          <td class="px-6 py-4 text-gray-400">${u.email}</td>
+          <td class="px-6 py-4"><span class="px-2 py-1 rounded-full text-xs ${u.role === 'learner' ? 'bg-mint/20 text-mint' : u.role === 'donor' ? 'bg-coral/20 text-coral' : 'bg-amber/20 text-amber'}">${u.role || 'learner'}</span></td>
+          <td class="px-6 py-4">${u.points || 0}</td>
+          <td class="px-6 py-4">${u.kits || 0}</td>
+          <td class="px-6 py-4">
+            <button class="text-coral hover:underline text-sm" onclick="deleteUser(${u.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+        }
+        function deleteUser(id) {
+            if (confirm('Delete this user?')) { DB.users.delete(id); loadUsers(); }
+        }
+
+        // Courses
+        function loadCourses() {
+            const courses = DB.courses.getAll();
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = courses.map(c => `
+        <div class="bg-gray-800 rounded-2xl overflow-hidden">
+          <div class="h-24 bg-gradient-to-br from-trust to-mint flex items-center justify-center text-4xl">${c.icon}</div>
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-medium">${c.name}</h4>
+              <span class="text-xs px-2 py-1 rounded-full ${c.active ? 'bg-mint/20 text-mint' : 'bg-gray-600 text-gray-400'}">${c.active ? 'Active' : 'Inactive'}</span>
+            </div>
+            <p class="text-sm text-gray-400 mb-3">${c.lessons} lessons • ${c.duration}</p>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-500">${c.enrollments} enrolled</span>
+              <div class="flex gap-2">
+                <button class="text-amber hover:underline" onclick="toggleCourse(${c.id})">${c.active ? 'Disable' : 'Enable'}</button>
+                <button class="text-coral hover:underline" onclick="deleteCourse(${c.id})">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+        }
+        function toggleCourse(id) {
+            const course = DB.courses.getById(id);
+            DB.courses.update(id, { active: !course.active });
+            loadCourses();
+        }
+        function deleteCourse(id) {
+            if (confirm('Delete this course?')) { DB.courses.delete(id); loadCourses(); }
+        }
+
+        // Donations
+        function loadDonations() {
+            const donations = DB.donations.getAll();
+            const table = document.getElementById('donationsTable');
+            table.innerHTML = donations.map(d => `
+        <tr class="border-t border-gray-700">
+          <td class="px-6 py-4"><div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-coral/20 flex items-center justify-center text-coral text-sm">${d.name[0]}</div>
+            <div><p>${d.name}</p><p class="text-xs text-gray-500">${d.email}</p></div>
+          </div></td>
+          <td class="px-6 py-4 text-coral font-semibold">$${d.amount}</td>
+          <td class="px-6 py-4"><span class="px-2 py-1 rounded-full text-xs ${d.type === 'monthly' ? 'bg-mint/20 text-mint' : 'bg-gray-600 text-gray-400'}">${d.type}</span></td>
+          <td class="px-6 py-4">${d.kits} kits</td>
+          <td class="px-6 py-4 text-gray-400">${new Date(d.date).toLocaleString()}</td>
+        </tr>
+      `).join('');
+        }
+
+        // Settings
+        function loadSettings() {
+            const stats = DB.stats.get();
+            document.getElementById('settingKits').value = stats.totalKits;
+            document.getElementById('settingUsers').value = stats.totalUsers;
+            document.getElementById('settingSchools').value = stats.totalSchools;
+        }
+        document.getElementById('statsForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const stats = DB.stats.get();
+            stats.totalKits = parseInt(document.getElementById('settingKits').value);
+            stats.totalUsers = parseInt(document.getElementById('settingUsers').value);
+            stats.totalSchools = parseInt(document.getElementById('settingSchools').value);
+            DB.stats.update(stats);
+            alert('Settings saved!');
+        });
+        document.getElementById('addAdminForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            DB.admins.create({
+                name: document.getElementById('newAdminName').value,
+                email: document.getElementById('newAdminEmail').value,
+                password: document.getElementById('newAdminPassword').value,
+                role: 'admin'
+            });
+            alert('Admin created!');
+            this.reset();
+        });
+
+        // Course Modal
+        document.getElementById('addCourseBtn').addEventListener('click', () => document.getElementById('courseModal').classList.remove('hidden'));
+        document.getElementById('cancelCourse').addEventListener('click', () => document.getElementById('courseModal').classList.add('hidden'));
+        document.getElementById('courseForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            DB.courses.create({
+                name: document.getElementById('courseName').value,
+                category: document.getElementById('courseCategory').value,
+                icon: document.getElementById('courseIcon').value || '📚',
+                lessons: parseInt(document.getElementById('courseLessons').value),
+                duration: document.getElementById('courseDuration').value || '2 hours',
+                level: 'Beginner',
+                impact: document.getElementById('courseImpact').value || '1 item',
+                active: true
+            });
+            document.getElementById('courseModal').classList.add('hidden');
+            this.reset();
+            loadCourses();
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('admin');
+            window.location.href = 'admin-login.html';
+        });
+
+        // Initial load
+        loadDashboard();
+    </script>
+</body>
+
+</html>

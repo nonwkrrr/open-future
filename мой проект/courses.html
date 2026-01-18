@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | Open Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { coral: '#FF6B7E', trust: '#2A5C82', amber: '#FFD166', mint: '#A4D4C1', warm: '#F8F5F0', dark: '#1A1A2E' }, fontFamily: { poppins: ['Poppins'], inter: ['Inter'] } } }
+        }
+    </script>
+</head>
+
+<body class="bg-warm font-inter">
+    <!-- Nav -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-poppins font-bold text-trust">Open<span
+                    class="text-coral">Future</span></a>
+            <div class="flex items-center gap-6">
+                <a href="courses.html" class="text-coral font-medium">Courses</a>
+                <a href="donate.html" class="hover:text-coral transition">Donate</a>
+                <a href="dashboard.html" class="hover:text-coral transition">Dashboard</a>
+                <a href="login.html" id="authLink" class="btn-primary text-sm py-2 px-4">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="font-poppins text-4xl font-bold mb-4">Course Catalog</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">Every course you complete directly contributes to a child's
+                    education. Learn, earn points, and make an impact!</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-3 mb-10 justify-center">
+                <button class="filter-btn active px-5 py-2 rounded-full bg-coral text-white font-medium"
+                    data-filter="all">All Courses</button>
+                <button
+                    class="filter-btn px-5 py-2 rounded-full bg-white border border-gray-200 hover:border-coral transition"
+                    data-filter="math">🔢 Math</button>
+                <button
+                    class="filter-btn px-5 py-2 rounded-full bg-white border border-gray-200 hover:border-coral transition"
+                    data-filter="science">🔬 Science</button>
+                <button
+                    class="filter-btn px-5 py-2 rounded-full bg-white border border-gray-200 hover:border-coral transition"
+                    data-filter="arts">🎨 Arts</button>
+                <button
+                    class="filter-btn px-5 py-2 rounded-full bg-white border border-gray-200 hover:border-coral transition"
+                    data-filter="language">📝 Language</button>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="grid md:grid-cols-3 gap-8" id="courseGrid">
+                <!-- Math Courses -->
+                <div class="card overflow-hidden course-card" data-category="math">
+                    <div class="h-48 bg-gradient-to-br from-trust to-mint flex items-center justify-center"><span
+                            class="text-6xl">🔢</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 1 ruler</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Fun with Numbers</h3>
+                        <p class="text-gray-500 text-sm mb-4">Master multiplication, division, and problem-solving
+                            through interactive games.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 12 lessons</span><span>⏱ 2 hours</span><span>📊 Beginner</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Fun with Numbers')">Start
+                            Course</button>
+                    </div>
+                </div>
+                <div class="card overflow-hidden course-card" data-category="math">
+                    <div class="h-48 bg-gradient-to-br from-amber to-trust flex items-center justify-center"><span
+                            class="text-6xl">📐</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 2 pencils</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Geometry Adventures</h3>
+                        <p class="text-gray-500 text-sm mb-4">Explore shapes, angles, and spatial reasoning with fun
+                            puzzles.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 15 lessons</span><span>⏱ 3 hours</span><span>📊 Intermediate</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Geometry Adventures')">Start
+                            Course</button>
+                    </div>
+                </div>
+                <!-- Science Courses -->
+                <div class="card overflow-hidden course-card" data-category="science">
+                    <div class="h-48 bg-gradient-to-br from-amber to-coral flex items-center justify-center"><span
+                            class="text-6xl">🔬</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 2 pencils</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Science Explorers</h3>
+                        <p class="text-gray-500 text-sm mb-4">Discover physics, chemistry, and biology with fun
+                            experiments.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 18 lessons</span><span>⏱ 4 hours</span><span>📊 Beginner</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Science Explorers')">Start
+                            Course</button>
+                    </div>
+                </div>
+                <div class="card overflow-hidden course-card" data-category="science">
+                    <div class="h-48 bg-gradient-to-br from-mint to-trust flex items-center justify-center"><span
+                            class="text-6xl">🌍</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 1 notebook</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Planet Earth</h3>
+                        <p class="text-gray-500 text-sm mb-4">Learn about ecosystems, climate, and conservation.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 10 lessons</span><span>⏱ 2 hours</span><span>📊 Beginner</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Planet Earth')">Start
+                            Course</button>
+                    </div>
+                </div>
+                <!-- Arts Courses -->
+                <div class="card overflow-hidden course-card" data-category="arts">
+                    <div class="h-48 bg-gradient-to-br from-coral to-amber flex items-center justify-center"><span
+                            class="text-6xl">🎨</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 1 notebook</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Creative Arts</h3>
+                        <p class="text-gray-500 text-sm mb-4">Express yourself through drawing, painting, and digital
+                            art.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 15 lessons</span><span>⏱ 3 hours</span><span>📊 All Levels</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Creative Arts')">Start
+                            Course</button>
+                    </div>
+                </div>
+                <div class="card overflow-hidden course-card" data-category="arts">
+                    <div class="h-48 bg-gradient-to-br from-trust to-coral flex items-center justify-center"><span
+                            class="text-6xl">🎵</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 1 eraser</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Music Basics</h3>
+                        <p class="text-gray-500 text-sm mb-4">Learn rhythm, melody, and music theory fundamentals.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 12 lessons</span><span>⏱ 2.5 hours</span><span>📊 Beginner</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Music Basics')">Start
+                            Course</button>
+                    </div>
+                </div>
+                <!-- Language Courses -->
+                <div class="card overflow-hidden course-card" data-category="language">
+                    <div class="h-48 bg-gradient-to-br from-mint to-amber flex items-center justify-center"><span
+                            class="text-6xl">📝</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 3 pencils</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Creative Writing</h3>
+                        <p class="text-gray-500 text-sm mb-4">Develop storytelling skills and express your imagination.
+                        </p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 14 lessons</span><span>⏱ 3 hours</span><span>📊 Intermediate</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Creative Writing')">Start
+                            Course</button>
+                    </div>
+                </div>
+                <div class="card overflow-hidden course-card" data-category="language">
+                    <div class="h-48 bg-gradient-to-br from-coral to-trust flex items-center justify-center"><span
+                            class="text-6xl">📖</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 1 notebook</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Reading Champions</h3>
+                        <p class="text-gray-500 text-sm mb-4">Improve reading speed and comprehension skills.</p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 20 lessons</span><span>⏱ 4 hours</span><span>📊 All Levels</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Reading Champions')">Start
+                            Course</button>
+                    </div>
+                </div>
+                <div class="card overflow-hidden course-card" data-category="math">
+                    <div class="h-48 bg-gradient-to-br from-amber to-mint flex items-center justify-center"><span
+                            class="text-6xl">🧩</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete → Provide 1 ruler</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Logic Puzzles</h3>
+                        <p class="text-gray-500 text-sm mb-4">Challenge your brain with fun logic and reasoning games.
+                        </p>
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span>⭐ 16 lessons</span><span>⏱ 3 hours</span><span>📊 Advanced</span>
+                        </div>
+                        <button class="btn-primary w-full py-3" onclick="startCourse('Logic Puzzles')">Start
+                            Course</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check auth for nav
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user && user.loggedIn) {
+            document.getElementById('authLink').textContent = 'Dashboard';
+            document.getElementById('authLink').href = 'dashboard.html';
+            document.getElementById('authLink').classList.remove('btn-primary');
+            document.getElementById('authLink').classList.add('btn-secondary');
+        }
+
+        // Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.course-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => { b.classList.remove('active', 'bg-coral', 'text-white'); b.classList.add('bg-white', 'border-gray-200'); });
+                btn.classList.add('active', 'bg-coral', 'text-white');
+                btn.classList.remove('bg-white', 'border-gray-200');
+                const filter = btn.dataset.filter;
+                cards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Start course
+        function startCourse(name) {
+            if (!user || !user.loggedIn) { window.location.href = 'login.html'; return; }
+            if (!user.courses) user.courses = [];
+            if (!user.courses.includes(name)) user.courses.push(name);
+            localStorage.setItem('user', JSON.stringify(user));
+            window.location.href = 'course.html?name=' + encodeURIComponent(name);
+        }
+    </script>
+</body>
+
+</html>

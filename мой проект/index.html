@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Open Future - Your learning builds their future. An EdTech platform where one child's learning directly enables another child's access to education.">
+    <title>Open Future | Your Learning Builds Their Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coral: '#FF6B7E',
+                        trust: '#2A5C82',
+                        amber: '#FFD166',
+                        mint: '#A4D4C1',
+                        warm: '#F8F5F0',
+                        dark: '#1A1A2E'
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-warm font-inter text-dark">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="text-2xl font-poppins font-bold text-trust">Open<span
+                    class="text-coral">Future</span></a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#how-it-works" class="hover:text-coral transition">How It Works</a>
+                <a href="#courses" class="hover:text-coral transition">Courses</a>
+                <a href="#impact" class="hover:text-coral transition">Impact</a>
+                <a href="#stories" class="hover:text-coral transition">Stories</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="login.html" class="btn-secondary text-sm">Log In</a>
+                <a href="register.html" class="btn-primary text-sm">Start Learning</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-24 flex items-center bg-gradient-to-br from-warm via-white to-mint/20">
+        <div class="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="impact-badge mb-4 inline-block">🌍 Transforming Education Globally</span>
+                <h1 class="font-poppins text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    Your Learning<br><span class="text-coral">Builds Their Future</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg">
+                    Every lesson you complete, every point you earn, transforms into real school supplies for children
+                    in need. Learn. Earn. Give. It's that simple.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="register.html" class="btn-primary text-lg px-8 py-4">Start Learning Free</a>
+                    <a href="#impact" class="btn-secondary text-lg px-8 py-4">See the Impact</a>
+                </div>
+                <div class="mt-10 flex items-center gap-8">
+                    <div class="text-center">
+                        <p class="text-3xl font-poppins font-bold text-trust counter" data-target="12847">0</p>
+                        <p class="text-sm text-gray-500">Kits Delivered</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-poppins font-bold text-coral counter" data-target="89234">0</p>
+                        <p class="text-sm text-gray-500">Active Learners</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-3xl font-poppins font-bold text-mint counter" data-target="156">0</p>
+                        <p class="text-sm text-gray-500">Partner Schools</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -top-10 -right-10 w-72 h-72 bg-coral/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-72 h-72 bg-mint/30 rounded-full blur-3xl"></div>
+                <div class="relative bg-white rounded-3xl p-8 shadow-xl">
+                    <div class="flex items-center justify-center gap-4 mb-6">
+                        <div
+                            class="w-20 h-20 bg-gradient-to-br from-trust to-mint rounded-2xl flex items-center justify-center float-animation">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                </path>
+                            </svg>
+                        </div>
+                        <svg class="w-8 h-8 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                        <div class="w-16 h-16 bg-amber rounded-full flex items-center justify-center pulse-animation">
+                            <span class="text-2xl">⭐</span>
+                        </div>
+                        <svg class="w-8 h-8 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                        <div class="w-20 h-20 bg-gradient-to-br from-coral to-amber rounded-2xl flex items-center justify-center float-animation"
+                            style="animation-delay:0.5s">
+                            <span class="text-3xl">🎒</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-500 text-sm">Learn → Earn Points → Deliver Real Kits</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-24 bg-warm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-poppins text-4xl font-bold mb-4">The Impact Loop</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">See how your learning journey creates real-world impact for
+                    children around the globe.</p>
+                <div class="flex justify-center gap-2 mt-6 bg-white rounded-full p-1 inline-flex">
+                    <button class="toggle-btn active" data-view="learner">As a Learner</button>
+                    <button class="toggle-btn" data-view="supporter">As a Supporter</button>
+                </div>
+            </div>
+            <div id="learner-content" class="grid md:grid-cols-4 gap-6">
+                <div class="loop-step card p-6 text-center">
+                    <div class="w-16 h-16 bg-trust/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-trust" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-lg mb-2">1. Choose & Learn</h3>
+                    <p class="text-sm text-gray-500">Pick from 50+ fun courses in Math, Science, Arts & more</p>
+                </div>
+                <div class="loop-step card p-6 text-center">
+                    <div class="w-16 h-16 bg-amber/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-lg mb-2">2. Earn Points</h3>
+                    <p class="text-sm text-gray-500">Complete lessons & quizzes to collect Impact Points</p>
+                </div>
+                <div class="loop-step card p-6 text-center border-2 border-coral">
+                    <div
+                        class="w-16 h-16 bg-coral/20 rounded-2xl flex items-center justify-center mx-auto mb-4 pulse-animation">
+                        <svg class="w-8 h-8 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-lg mb-2 text-coral">3. Points Transform</h3>
+                    <p class="text-sm text-gray-500">Your points become real school supplies automatically</p>
+                </div>
+                <div class="loop-step card p-6 text-center">
+                    <div class="w-16 h-16 bg-mint/30 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">🎒</span>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-lg mb-2">4. Kit Delivered</h3>
+                    <p class="text-sm text-gray-500">A child receives supplies and YOU get notified!</p>
+                </div>
+            </div>
+            <div id="supporter-content" class="hidden grid md:grid-cols-4 gap-6">
+                <div class="loop-step card p-6 text-center">
+                    <div class="w-16 h-16 bg-trust/10 rounded-2xl flex items-center justify-center mx-auto mb-4"><span
+                            class="text-3xl">💝</span></div>
+                    <h3 class="font-poppins font-semibold text-lg mb-2">1. Choose to Give</h3>
+                    <p class="text-sm text-gray-500">Select a donation amount or sponsor a learner</p>
+                </div>
+                <div class="loop-step card p-6 text-center">
+                    <div class="w-16 h-16 bg-amber/20 rounded-2xl flex items-center justify-center mx-auto mb-4"><span
+                            class="text-3xl">🔄</span></div>
+                    <h3 class="font-poppins font-semibold text-lg mb-2">2. Multiply Impact</h3>
+                    <p class="text-sm text-gray-500">Your donation is matched by corporate partners</p>
+                </div>
+                <div class="loop-step card p-6 text-center border-2 border-coral">
+                    <div
+                        class="w-16 h-16 bg-coral/20 rounded-2xl flex items-center justify-center mx-auto mb-4 pulse-animation">
+                        <span class="text-3xl">📦</span>
+                    </div>
+                    <h3 class="font-poppins font-semibold text-lg mb-2 text-coral">3. Kits Assembled</h3>
+                    <p class="text-sm text-gray-500">Quality supplies are packed by local partners</p>
+                </div>
+                <div class="loop-step card p-6 text-center">
+                    <div class="w-16 h-16 bg-mint/30 rounded-2xl flex items-center justify-center mx-auto mb-4"><span
+                            class="text-3xl">📍</span></div>
+                    <h3 class="font-poppins font-semibold text-lg mb-2">4. Track Delivery</h3>
+                    <p class="text-sm text-gray-500">See exactly where your impact landed</p>
+                </div>
+            </div>
+            <div class="text-center mt-12"><a href="register.html" class="btn-primary">Start Your Journey</a></div>
+        </div>
+    </section>
+
+    <!-- Live Impact Dashboard -->
+    <section id="impact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-poppins text-4xl font-bold mb-4">Live Impact Dashboard</h2>
+                <p class="text-gray-600">Real-time updates from our global community</p>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="card p-8 text-center">
+                    <div
+                        class="w-20 h-20 bg-gradient-to-br from-coral to-amber rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🎒</span>
+                    </div>
+                    <p class="text-5xl font-poppins font-bold text-coral counter" data-target="12847">0</p>
+                    <p class="text-gray-500 mt-2">Kits Assembled</p>
+                    <div class="mt-4 h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="progress-bar h-full w-3/4"></div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2">Goal: 15,000 by December</p>
+                </div>
+                <div class="card p-8">
+                    <h3 class="font-poppins font-semibold text-lg mb-4 text-center">Recent Deliveries</h3>
+                    <div class="relative h-48 bg-gradient-to-br from-trust/5 to-mint/10 rounded-xl overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center"><span class="text-6xl">🌍</span>
+                                <p class="text-sm text-gray-500 mt-2">156 Schools in 23 Countries</p>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-6 w-3 h-3 bg-coral rounded-full animate-ping"></div>
+                        <div class="absolute top-12 right-10 w-3 h-3 bg-mint rounded-full animate-ping"
+                            style="animation-delay:0.5s"></div>
+                        <div class="absolute bottom-8 left-16 w-3 h-3 bg-amber rounded-full animate-ping"
+                            style="animation-delay:1s"></div>
+                        <div class="absolute bottom-16 right-20 w-3 h-3 bg-coral rounded-full animate-ping"
+                            style="animation-delay:1.5s"></div>
+                    </div>
+                </div>
+                <div class="card p-8">
+                    <h3 class="font-poppins font-semibold text-lg mb-4">Latest Achievements</h3>
+                    <div id="achievement-feed" class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-warm rounded-lg">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gradient-to-br from-mint to-amber flex items-center justify-center text-white font-bold">
+                                M</div>
+                            <div>
+                                <p class="font-medium text-sm">Mia from Berlin unlocked Math module</p>
+                                <p class="text-xs text-coral">providing a notebook!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section id="courses" class="py-24 bg-warm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-poppins text-4xl font-bold mb-4">Featured Courses</h2>
+                <p class="text-gray-600">Learn something new. Change someone's life.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-trust to-mint flex items-center justify-center"><span
+                            class="text-6xl">🔢</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete this → Provide 1 ruler</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Fun with Numbers</h3>
+                        <p class="text-gray-500 text-sm mb-4">Master multiplication, division, and problem-solving
+                            through interactive games.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2"><span class="text-amber">⭐</span><span
+                                    class="text-sm text-gray-500">12 lessons</span></div>
+                            <a href="course.html?name=Fun%20with%20Numbers"
+                                class="text-coral font-medium hover:underline">Start Course →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-amber to-coral flex items-center justify-center"><span
+                            class="text-6xl">🔬</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete this → Provide 2 pencils</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Science Explorers</h3>
+                        <p class="text-gray-500 text-sm mb-4">Discover the wonders of physics, chemistry, and biology
+                            with fun experiments.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2"><span class="text-amber">⭐</span><span
+                                    class="text-sm text-gray-500">18 lessons</span></div>
+                            <a href="course.html?name=Science%20Explorers"
+                                class="text-coral font-medium hover:underline">Start Course →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-coral to-trust flex items-center justify-center"><span
+                            class="text-6xl">🎨</span></div>
+                    <div class="p-6">
+                        <span class="impact-badge">Complete this → Provide 1 notebook</span>
+                        <h3 class="font-poppins font-semibold text-xl mt-3 mb-2">Creative Arts</h3>
+                        <p class="text-gray-500 text-sm mb-4">Express yourself through drawing, painting, and digital
+                            art projects.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2"><span class="text-amber">⭐</span><span
+                                    class="text-sm text-gray-500">15 lessons</span></div>
+                            <a href="course.html?name=Creative%20Arts"
+                                class="text-coral font-medium hover:underline">Start Course →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12"><a href="courses.html" class="btn-secondary">Browse All Courses</a></div>
+        </div>
+    </section>
+
+    <!-- Story Spotlight -->
+    <section id="stories" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-poppins text-4xl font-bold mb-4">Story Spotlight</h2>
+                <p class="text-gray-600">Two children. One beautiful connection.</p>
+            </div>
+            <div class="card p-8 lg:p-12">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left">
+                        <div
+                            class="w-24 h-24 rounded-full bg-gradient-to-br from-trust to-mint mx-auto lg:mx-0 mb-6 flex items-center justify-center text-4xl">
+                            👧</div>
+                        <span class="text-sm text-trust font-medium uppercase tracking-wider">The Learner</span>
+                        <h3 class="font-poppins text-2xl font-semibold mt-2 mb-4">Emma, 9 · London, UK</h3>
+                        <blockquote class="text-gray-600 italic text-lg">"I love math puzzles! It's so cool that when I
+                            finish a lesson, a kid somewhere gets school supplies. I've already helped send 3 kits!"
+                        </blockquote>
+                        <div class="mt-4 flex items-center gap-4 justify-center lg:justify-start">
+                            <span class="text-amber">⭐ 2,450 Points</span>
+                            <span class="text-coral">🎒 3 Kits Contributed</span>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div
+                            class="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 lg:translate-x-0 hidden lg:flex">
+                            <div
+                                class="w-16 h-16 bg-coral rounded-full flex items-center justify-center text-white text-2xl shadow-lg">
+                                →</div>
+                        </div>
+                        <div class="text-center lg:text-left lg:pl-12">
+                            <div
+                                class="w-24 h-24 rounded-full bg-gradient-to-br from-coral to-amber mx-auto lg:mx-0 mb-6 flex items-center justify-center text-4xl">
+                                👦</div>
+                            <span class="text-sm text-coral font-medium uppercase tracking-wider">The Recipient</span>
+                            <h3 class="font-poppins text-2xl font-semibold mt-2 mb-4">Kofi, 8 · Accra, Ghana</h3>
+                            <blockquote class="text-gray-600 italic text-lg">"I received my first school bag with
+                                notebooks and pencils. Now I can write down everything my teacher says. Thank you!"
+                            </blockquote>
+                            <div class="mt-4"><span class="text-mint">📍 Blessed Academy, Accra</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="py-16 bg-warm">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-center text-gray-500 mb-8">Trusted by leading organizations</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale">
+                <div class="text-2xl font-bold text-gray-400">UNICEF</div>
+                <div class="text-2xl font-bold text-gray-400">Google.org</div>
+                <div class="text-2xl font-bold text-gray-400">Microsoft</div>
+                <div class="text-2xl font-bold text-gray-400">UNESCO</div>
+                <div class="text-2xl font-bold text-gray-400">Save the Children</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-br from-trust to-coral text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-poppins text-4xl lg:text-5xl font-bold mb-6">Ready to Make a Difference?</h2>
+            <p class="text-xl opacity-90 mb-10">Join thousands of learners and supporters creating real change, one
+                lesson at a time.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="register.html"
+                    class="bg-white text-coral px-8 py-4 rounded-xl font-semibold hover:shadow-xl transition">Start
+                    Learning Free</a>
+                <a href="donate.html"
+                    class="border-2 border-white px-8 py-4 rounded-xl font-semibold hover:bg-white/10 transition">Donate
+                    Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12">
+                <div>
+                    <h3 class="text-2xl font-poppins font-bold mb-4">Open<span class="text-coral">Future</span></h3>
+                    <p class="text-gray-400 text-sm">Transforming education through the power of learning and giving.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Learn</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="courses.html" class="hover:text-coral transition">All Courses</a></li>
+                        <li><a href="register.html" class="hover:text-coral transition">For Parents</a></li>
+                        <li><a href="register.html" class="hover:text-coral transition">For Teachers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="donate.html" class="hover:text-coral transition">Donate</a></li>
+                        <li><a href="donate.html" class="hover:text-coral transition">Partner With Us</a></li>
+                        <li><a href="register.html" class="hover:text-coral transition">Volunteer</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">About</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-coral transition">Our Mission</a></li>
+                        <li><a href="#" class="hover:text-coral transition">Impact Reports</a></li>
+                        <li><a href="#" class="hover:text-coral transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© 2026 Open Future. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <span class="text-xs text-gray-500">🔒 SSL Secured</span>
+                    <span class="text-xs text-gray-500">✓ PCI Compliant</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

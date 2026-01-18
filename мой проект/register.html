@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Open Future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/custom.css">
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { coral: '#FF6B7E', trust: '#2A5C82', amber: '#FFD166', mint: '#A4D4C1', warm: '#F8F5F0', dark: '#1A1A2E' }, fontFamily: { poppins: ['Poppins'], inter: ['Inter'] } } }
+        }
+    </script>
+</head>
+
+<body class="bg-warm font-inter min-h-screen flex items-center justify-center py-12">
+    <div class="max-w-md w-full mx-4">
+        <div class="text-center mb-8">
+            <a href="index.html" class="text-3xl font-poppins font-bold text-trust">Open<span
+                    class="text-coral">Future</span></a>
+            <p class="text-gray-500 mt-2">Start your journey of learning and giving</p>
+        </div>
+        <div class="card p-8">
+            <div class="mb-6">
+                <p class="text-sm font-medium mb-3 text-center">I am joining as:</p>
+                <div class="grid grid-cols-3 gap-3">
+                    <button type="button"
+                        class="role-btn active p-4 rounded-xl border-2 border-coral bg-coral/10 text-center transition"
+                        data-role="learner">
+                        <span class="text-2xl block mb-1">📚</span>
+                        <span class="text-sm font-medium">Learner</span>
+                    </button>
+                    <button type="button"
+                        class="role-btn p-4 rounded-xl border-2 border-gray-200 text-center hover:border-trust transition"
+                        data-role="parent">
+                        <span class="text-2xl block mb-1">👨‍👩‍👧</span>
+                        <span class="text-sm font-medium">Parent</span>
+                    </button>
+                    <button type="button"
+                        class="role-btn p-4 rounded-xl border-2 border-gray-200 text-center hover:border-trust transition"
+                        data-role="donor">
+                        <span class="text-2xl block mb-1">💝</span>
+                        <span class="text-sm font-medium">Supporter</span>
+                    </button>
+                </div>
+            </div>
+            <form id="registerForm" class="space-y-5">
+                <input type="hidden" id="role" value="learner">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Full Name</label>
+                    <input type="text" id="name" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition"
+                        placeholder="Your name">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Email Address</label>
+                    <input type="email" id="email" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition"
+                        placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Password</label>
+                    <input type="password" id="password" required minlength="6"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition"
+                        placeholder="At least 6 characters">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none transition"
+                        placeholder="Confirm your password">
+                    <p id="matchError" class="text-coral text-xs mt-1 hidden">Passwords do not match</p>
+                </div>
+                <div class="flex items-start gap-2">
+                    <input type="checkbox" id="terms" required
+                        class="w-4 h-4 mt-1 rounded border-gray-300 text-coral focus:ring-coral">
+                    <label for="terms" class="text-sm text-gray-600">I agree to the <a href="#"
+                            class="text-coral hover:underline">Terms of Service</a> and <a href="#"
+                            class="text-coral hover:underline">Privacy Policy</a></label>
+                </div>
+                <button type="submit" class="btn-primary w-full text-center py-4">Create Account</button>
+            </form>
+            <p class="mt-6 text-center text-gray-500">Already have an account? <a href="login.html"
+                    class="text-coral font-medium hover:underline">Sign in</a></p>
+        </div>
+    </div>
+    <script>
+        const roleBtns = document.querySelectorAll('.role-btn');
+        roleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                roleBtns.forEach(b => { b.classList.remove('active', 'border-coral', 'bg-coral/10'); b.classList.add('border-gray-200'); });
+                btn.classList.add('active', 'border-coral', 'bg-coral/10');
+                btn.classList.remove('border-gray-200');
+                document.getElementById('role').value = btn.dataset.role;
+            });
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (password !== confirm) {
+                document.getElementById('matchError').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('matchError').classList.add('hidden');
+
+            const user = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                role: document.getElementById('role').value,
+                points: 0,
+                kits: 0,
+                courses: [],
+                achievements: [],
+                loggedIn: true,
+                joinDate: new Date().toISOString()
+            };
+            localStorage.setItem('user', JSON.stringify(user));
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+
+</html>
